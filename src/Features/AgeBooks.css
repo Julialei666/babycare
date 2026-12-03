@@ -1,0 +1,36 @@
+.app-shell dialog.bookshelf-panel{width:min(720px,94vw);padding:24px;max-height:calc(100dvh - 40px);border-radius:28px;scrollbar-width:thin;scrollbar-color:#bacabb #faf8f2}
+.bookshelf-panel>header{position:sticky;top:-24px;z-index:2;background:#faf8f2;padding:0 0 16px;margin:0;border-bottom:1px solid #e0e5da}
+.bookshelf-panel>header h2{font-size:22px;line-height:1.4;letter-spacing:0}
+.bookshelf-panel>header button{flex:none;min-width:44px;min-height:44px}
+.age-books{font-size:14px;line-height:1.65;color:#405647}
+.age-books .reading-context{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 8px;font-size:13px;color:#526858}
+.reading-age{background:#e5eee4;border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums;color:#385940}
+.age-books .reading-focus{margin:0 0 20px;font-size:15px;line-height:1.6;color:#405647}
+.reading-book-grid{display:grid;gap:0;margin:0}
+.reading-book-card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:20px 0;min-width:0;border-top:1px solid #e0e5da}
+.reading-cover{width:110px;height:156px;object-fit:contain;object-position:center top;filter:drop-shadow(0 4px 5px #40564716)}
+.reading-book-body{min-width:0}
+.age-books .reading-book-body h3{font-size:19px;line-height:1.45;margin:0 0 4px;font-weight:650;color:#334d3d}
+.age-books .reading-author{font-size:12px;line-height:1.6;margin:0;color:#526858}
+.age-books .reading-about{font-size:14px;line-height:1.65;margin:12px 0 4px}
+.age-books summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#3f654e;font-size:14px}
+.age-books summary::-webkit-details-marker{display:none}
+.reading-chevron{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 3px 4px;flex:none}
+.age-books details[open]>summary .reading-chevron{transform:rotate(225deg);margin-bottom:-4px}
+.age-books summary:focus-visible,.age-books a:focus-visible{outline:2px solid #648974;outline-offset:3px;border-radius:4px}
+.reading-guide>summary{justify-content:flex-start;gap:12px;width:fit-content;min-width:108px}
+.reading-guide>div{padding:0 0 8px}
+.age-books .reading-guide p{font-size:14px;margin:8px 0;line-height:1.75}
+.age-books .reading-guide .reading-original{font-size:12px;color:#526858}
+.age-books .care-source{min-height:44px;font-size:12px;color:#405f49;text-underline-offset:4px;gap:4px}
+.reading-notes,.reading-ability{border-top:1px solid #e0e5da;padding:8px 0 0;margin:0}
+.age-books .reading-notes p,.age-books .reading-ability p{font-size:13px;color:#526858;margin:8px 0;line-height:1.8}
+.reading-sources{display:flex;flex-wrap:wrap;gap:8px 24px}
+.reading-ability fieldset{border:0;padding:0;margin:16px 0}
+.reading-ability legend{font-size:14px;font-weight:600;margin-bottom:8px}
+.age-books .care-check{padding:10px 0;gap:12px;align-items:flex-start;line-height:1.65;font-size:14px}
+.reading-ability input{margin:2px 0 0;width:20px;height:20px;flex:none;accent-color:#648974}
+.age-books .care-segments{margin:0 0 16px;gap:8px}
+.age-books .care-segments button[aria-pressed=true]{background:#dcebdd;border-color:#8fae98;color:#284d39;font-weight:600}
+.age-books .care-segments button:hover{background:#edf3e9}
+@media(max-width:600px){.app-shell dialog.bookshelf-panel{padding:20px;width:calc(100vw - 24px);max-height:calc(100dvh - 32px);border-radius:24px}.bookshelf-panel>header{top:-20px;padding-bottom:12px}.bookshelf-panel>header h2{font-size:20px}.reading-book-card{grid-template-columns:82px minmax(0,1fr);gap:16px;padding:18px 0}.reading-cover{width:82px;height:120px}.age-books .reading-book-body h3{font-size:17px}.age-books .reading-about{font-size:13px;margin-top:8px}.age-books .reading-context{margin-top:16px}.age-books .reading-focus{font-size:14px;margin-bottom:16px}}

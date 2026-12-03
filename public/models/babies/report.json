@@ -1,0 +1,30 @@
+[
+  {
+    "gender": "boy",
+    "bytes": 3370784,
+    "triangles": 318683,
+    "animations": [
+      "GentleHands",
+      "GentleKick",
+      "HeadTurnLeft",
+      "HeadTurnRight",
+      "OriginalPose",
+      "SleepBreathing"
+    ],
+    "skins": 1
+  },
+  {
+    "gender": "girl",
+    "bytes": 3527400,
+    "triangles": 345745,
+    "animations": [
+      "GentleHands",
+      "GentleKick",
+      "HeadTurnLeft",
+      "HeadTurnRight",
+      "OriginalPose",
+      "SleepBreathing"
+    ],
+    "skins": 1
+  }
+]

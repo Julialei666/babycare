@@ -1,0 +1,27 @@
+.storybook-loading{--story-paper:#eeeae1;position:absolute;inset:0;z-index:28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;overflow:hidden;background:var(--story-paper);color:#596e5c;isolation:isolate;opacity:1;transition:opacity .18s ease}
+.storybook-loading.leaving{opacity:0;pointer-events:none}
+.story-vignette{position:relative;width:min(900px,96%,calc((100dvh - 180px)*2.18));aspect-ratio:1570/680;flex:0 0 auto;overflow:hidden;background:var(--story-paper)}
+.story-art-frame{position:absolute;left:0;top:0;display:block;width:100%;height:auto;aspect-ratio:1570/1002;object-fit:contain;transform:translateY(-11.9760479%);user-select:none;pointer-events:none;-webkit-user-drag:none}
+.story-touch{position:absolute;display:block;min-width:44px;min-height:44px;padding:0;border:0!important;border-radius:20px;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;cursor:pointer;touch-action:manipulation}
+.story-touch:focus-visible{outline:2px dashed #829d80;outline-offset:-3px}
+.story-load-status{position:relative;z-index:1;flex:0 0 auto;width:min(480px,82%);display:flex;align-items:center;gap:16px;min-height:20px;padding:0;margin:0}
+.story-track{flex:1;min-width:0;height:18px;border:1px solid #c8cbc2;border-radius:12px;padding:3px;overflow:hidden;background:#e2e5dd;box-shadow:inset 0 1px 2px #70796b1a}
+.story-loading-label{flex:none;white-space:nowrap;color:#526b59;font-size:13px;line-height:20px;letter-spacing:.02em}
+.story-track i{display:block;height:100%;border-radius:8px;background:#638d70;transition:width .3s ease}
+.story-track.indeterminate i{width:32%;animation:story-progress 1.6s ease-in-out infinite alternate}
+.story-motion-toggle,.story-load-status>button{position:absolute;right:20px;bottom:16px;z-index:3;display:grid;place-items:center;min-width:44px;min-height:44px;padding:5px;border:1px solid #d6dfd0;border-radius:24px;background:#f7f8f2cc;color:#81937e;font-size:20px;line-height:1;cursor:pointer}
+.story-load-status>button{position:relative;right:auto;bottom:auto;margin:auto}
+.story-motion-toggle:focus-visible{outline:2px solid #8aa48a;outline-offset:3px}
+.stage:has(.storybook-loading[data-loading-busy=true])>.header-controls,.stage:has(.storybook-loading[data-loading-busy=true])>.home-brand,.stage:has(.storybook-loading[data-loading-busy=true])>.room-dock,.stage:has(.storybook-loading[data-loading-busy=true])>.kitchen-tabs,.stage:has(.storybook-loading[data-loading-busy=true])>.cooking-inline,.stage:has(.storybook-loading[data-loading-busy=true])>.game-pause-toggle,.stage:has(.storybook-loading[data-loading-busy=true]) .house-view-controls,.stage:has(.storybook-loading[data-loading-busy=true]) .house-room-label,.stage:has(.storybook-loading[data-loading-busy=true]) .room-learning-tabs{visibility:hidden}
+.loading-preview-controls{position:absolute;right:20px;top:18px;z-index:32;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:80%}
+.loading-preview-controls button{min-height:44px;padding:7px 14px;border:1px solid #cdd8c7;border-radius:22px;background:#f6f7f1;color:#607a63;font-size:12px;cursor:pointer}
+.loading-preview-controls button[aria-pressed=true]{background:#dcebdd}
+@keyframes story-progress{from{transform:translateX(0)}to{transform:translateX(210%)}}
+@media(max-width:700px){.storybook-loading{position:fixed;z-index:80;gap:24px}.story-vignette{width:min(100%,calc((100dvh - 190px)*2.18))}.story-load-status{width:min(320px,calc(100% - 48px));max-width:480px;gap:10px}.story-loading-label{font-size:12px}.story-motion-toggle{right:12px;bottom:12px}.stage.loading-preview-stage{height:100dvh;min-height:600px;aspect-ratio:auto}.loading-preview-controls{position:fixed;z-index:85;top:22px;left:12px;right:12px;max-width:none;justify-content:center;gap:8px}.loading-preview-controls button{padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){.storybook-loading,.story-track i{transition:none;animation:none}.story-track.indeterminate i{width:100%;opacity:.55}}
+
+
+.story-loading-label>span{display:inline-block;animation:story-letter-hop 1.7s cubic-bezier(.37,0,.63,1) infinite}
+@keyframes story-letter-hop{0%,12%,40%,100%{transform:translateY(0)}24%{transform:translateY(-3px)}}
+.storybook-loading:has(.story-motion-toggle[aria-pressed=false]) .story-loading-label>span{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.story-loading-label>span{animation:none}}

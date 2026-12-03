@@ -1,0 +1,14 @@
+/* Shared CSS glass treatment: translucent fill, blurred backdrop and inset rim. */
+.room-dock,.kitchen-dock,.kitchen-tabs{background:linear-gradient(135deg,#ffffffa6,#ffffff50 48%,#ffffff85);backdrop-filter:blur(28px) saturate(1.35);-webkit-backdrop-filter:blur(28px) saturate(1.35);border:1px solid #ffffffe0;box-shadow:inset 0 2px 5px #ffffffed,inset 0 -2px 5px #ffffff75,0 8px 28px #6d766a1c}
+.room-dock::after,.kitchen-dock::after,.kitchen-tabs::after{content:'';position:absolute;inset:3px;border-radius:inherit;border-top:1px solid #fff9;border-bottom:1px solid #ffffff60;pointer-events:none}
+.room-dock button.active,.kitchen-dock button[aria-pressed=true],.kitchen-tabs button[aria-pressed=true]{background:radial-gradient(ellipse at 50% 70%,#9dd5c89c,#c1e9d67d 60%,#ffffffa6);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border-color:#ffffffd9;box-shadow:inset 0 2px 9px #ffffffe6,inset 0 -1px 5px #ffffffb3,0 3px 12px #7ba99224}
+.room-dock button:hover,.kitchen-dock button:hover,.kitchen-tabs button:hover{background-color:#ffffff40}
+.header-controls,.stage:has(.kitchen-tabs) .header-controls,.home-brand,.stage:has(.kitchen-tabs) .home-brand{background:linear-gradient(130deg,#fff8,#ffffff40);backdrop-filter:blur(28px) saturate(1.2);-webkit-backdrop-filter:blur(28px) saturate(1.2)}
+.header-controls button,.primary-button,.panel-button,.stage-tools button,.floating-panel header button{background:linear-gradient(140deg,#ffffffb5,#ffffff45 60%,#ffffff80);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);border:1px solid #ffffffe0;box-shadow:inset 0 1px 4px white,inset 0 -1px 3px #ffffff80,0 3px 12px #68756012}
+.primary-button{background:linear-gradient(140deg,#d2efdfb3,#b6e0cc75 60%,#ffffffa3)}
+.room-hit-area{position:absolute;border:0;padding:0;background:transparent;pointer-events:auto;color:#3c4c40;outline:none}
+.room-hit-area .room-marker{pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s ease}
+.room-hit-area:hover .room-marker,.room-hit-area:focus-visible .room-marker{opacity:1;visibility:visible}
+.room-hit-area:focus-visible .marker-orb{outline:2px solid #618773;outline-offset:3px}
+@media(hover:none){.room-hit-area:hover .room-marker{opacity:0;visibility:hidden}.room-hit-area:active .room-marker,.room-hit-area:focus-visible .room-marker{opacity:1;visibility:visible}}
+@media(prefers-reduced-transparency:reduce){.room-dock,.kitchen-dock,.kitchen-tabs{background:#f8f5edeb}}

@@ -1,0 +1,2 @@
+import {Icon} from './Icon';import {roomNames,roomOrder,type RoomId} from './types';
+export function RoomDock({onRoom,selected}:{onRoom:(id:RoomId)=>void;selected?:RoomId}){return <nav className="room-dock" aria-label="房间导航">{roomOrder.map(id=><button key={id} aria-label={`进入${roomNames[id]}`} aria-pressed={selected===id} className={selected===id?'active':''} onClick={()=>onRoom(id)}><Icon name={id}/><span>{roomNames[id]}</span></button>)}</nav>}

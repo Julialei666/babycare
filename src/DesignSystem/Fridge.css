@@ -1,0 +1,17 @@
+.kitchen-scene{position:absolute;inset:0;transform-origin:12% 48%;transition:transform .85s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.kitchen-scene.is-focused{transform:translateX(9.5%) scale(1.8)}
+.fridge-open-frame{clip-path:inset(22.4% 80.8% 48.7% .4%);opacity:0;transition:opacity .4s ease .18s}
+.fridge-is-open .fridge-open-frame{opacity:1}
+.fridge-door-leaf{position:absolute;left:5.05%;top:23%;width:12.65%;height:27.7%;overflow:hidden;border-radius:.6cqw;transform-origin:0 50%;pointer-events:none;opacity:1;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .15s ease}
+.fridge-door-leaf img{position:absolute;max-width:none;width:790.514%;height:361.011%;left:-39.92%;top:-83.03%}
+.fridge-is-open .fridge-door-leaf{transform:perspective(650px) rotateY(-106deg);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .2s ease .58s}
+.kitchen-scene .hotspot:hover{background:transparent;box-shadow:none}
+.fridge-ingredients{position:absolute;inset:0;pointer-events:none}
+.fridge-ingredients button{position:absolute;pointer-events:auto;border:1px solid transparent;background:transparent;border-radius:8px;padding:0;transition:background .2s}
+.fridge-ingredients button:hover,.fridge-ingredients button:focus-visible{outline:1px solid #fff;background:#ffffff30;box-shadow:0 0 12px #fff8}
+.fridge-ingredients button span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:3px 7px;background:#fffc;border:1px solid #fff;border-radius:12px;font-size:.7cqw;white-space:nowrap;opacity:0;backdrop-filter:blur(10px);color:#35563e}
+.fridge-ingredients button:hover span,.fridge-ingredients button:focus-visible span,.fridge-ingredients button.picked span{opacity:1}.fridge-ingredients button.picked{background:#cbe9cf38;border:1px solid #ffffffe6;opacity:1}
+.fridge-scene-controls{position:absolute;left:20%;right:10%;bottom:5%;display:flex;align-items:center;justify-content:center;gap:12px;z-index:4}.fridge-hint{font-size:clamp(10px,1cqw,16px);color:#3c5846;background:#ffffffa8;border:1px solid white;border-radius:30px;padding:12px 18px;backdrop-filter:blur(15px)}
+.stage:has(.kitchen-scene.is-focused) .kitchen-tabs,.stage:has(.kitchen-scene.is-focused) .kitchen-dock,.stage:has(.kitchen-scene.is-focused) .header-controls,.stage:has(.kitchen-scene.is-focused) .home-brand,.stage:has(.kitchen-scene.is-focused) .stage-tools{opacity:0;pointer-events:none;visibility:hidden}
+.stage:has(.kitchen-scene.is-focused)>.hotspot{pointer-events:none;visibility:hidden}
+@media(max-width:700px){.fridge-scene-controls{left:3%;right:3%;gap:3px;bottom:3%}.fridge-scene-controls button{font-size:8px;padding:5px 8px;margin:0}.fridge-hint{font-size:8px;padding:6px 8px}.fridge-ingredients button span{font-size:5px;padding:1px 3px}}

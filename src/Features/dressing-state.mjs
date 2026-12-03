@@ -1,0 +1,3 @@
+export function emptyDressing(){return{placed:false,left:false,right:false,hem:false,fastened:/** @type {number[]} */([])}}
+export function dressingStage(s){return !s.placed?'place':!s.left||!s.right?'sleeves':!s.hem?'hem':s.fastened.length<3?'fasten':'done'}
+export function applyDressing(s,type,index){const stage=dressingStage(s);if(type==='place'&&stage==='place')return{...s,placed:true};if(stage==='sleeves'&&['left','right'].includes(type))return{...s,[type]:true};if(type==='hem'&&stage==='hem')return{...s,hem:true};if(type==='fasten'&&stage==='fasten'&&Number.isInteger(index)&&index>=0&&index<3&&!s.fastened.includes(index))return{...s,fastened:[...s.fastened,index]};return s}

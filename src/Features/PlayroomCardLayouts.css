@@ -1,0 +1,49 @@
+/* Center the card itself; reminders stay outside the centering calculation. */
+.app-shell dialog.floating-panel{position:fixed;inset:0;margin:auto;transform:none;max-height:calc(100dvh - 32px)}
+.app-shell .age-knowledge .daily-note{inset:0;margin:auto;transform:none;height:fit-content;max-height:min(720px,calc(100% - 40px))}
+.app-shell .room-journey{display:flex;align-items:safe center;justify-content:center;padding:76px 24px;container-type:size}
+.app-shell .room-journey .journey-sheet{box-sizing:border-box;width:min(760px,100%);max-height:calc(100cqh - 152px);overflow:auto;overscroll-behavior:contain;flex-shrink:0;margin:auto}
+.toy-gallery .toy-gallery-scroll{inset:0;padding:108px 28px;display:flex;justify-content:safe center;align-items:center;overflow:auto}
+.toy-gallery .toy-gallery-cards{margin:auto 0;align-items:center;flex-shrink:0}
+.toy-gallery .toy-gallery-footer{position:absolute;bottom:12px;left:50%;right:auto;transform:translateX(-50%);width:min(1040px,calc(100% - 48px));max-height:180px;overflow:auto;margin:0;padding:0 16px;box-sizing:border-box;border-radius:16px;background:#eeeae1ed;z-index:3;text-align:center;backdrop-filter:blur(10px)}
+.toy-gallery-footer summary{min-height:44px;display:flex;justify-content:center;align-items:center;cursor:pointer;font-size:12px;color:#536c5d;list-style:none;gap:8px}.toy-gallery-footer summary::after{content:'⌄';font-size:17px}.toy-gallery-footer[open] summary::after{content:'⌃'}.toy-gallery-footer p{font-size:12px;line-height:1.8;margin:8px 0}
+.toy-gallery .toy-gallery-picture{object-fit:contain;object-position:center;display:block;aspect-ratio:1;flex:1;min-height:0}
+.toy-gallery .toy-gallery-heading{top:24px}
+.growth-selection{padding:0;overflow:auto}
+.growth-selection>.growth-wrap{position:relative;box-sizing:border-box;width:100%;max-width:1120px;height:100%;min-height:440px;padding:0 28px;display:flex;flex-direction:column;justify-content:safe center;align-items:stretch}
+.growth-selection>.growth-wrap>header{position:absolute;top:20px;left:128px;right:128px;margin:0;padding:0;display:block;pointer-events:none;background:none}
+.growth-selection .growth-breadcrumbs{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 56px);margin:0;justify-content:center}
+.growth-selection .growth-abilities{position:absolute;left:50%;transform:translateX(-50%);top:112px;width:min(720px,calc(100% - 48px));max-height:calc(100% - 190px);overflow:auto;box-sizing:border-box;border:0;margin:0;padding:0 16px;z-index:4;border-radius:16px;background:#eeeae1f5;backdrop-filter:blur(10px)}
+.growth-selection[data-growth-stage=categories] .growth-abilities{top:82px}
+.growth-selection .growth-selection-cards{width:100%;margin:0 auto}
+.growth-selection .growth-selection-cards .toy-flip-card{height:clamp(230px,calc(100cqh - 300px),340px)}
+.growth-selection .growth-selection-cards .growth-front-picture{height:180px;min-height:0;object-fit:contain}
+.growth-selection .growth-history-toggle{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);margin:0;z-index:5;font-size:12px;background:transparent;border:0;padding:4px 12px;white-space:nowrap}
+.growth-selection .growth-history{position:absolute;inset:132px 24px 110px;z-index:6;max-width:none;padding:24px;background:#fcfaf4;border:1px solid white;border-radius:20px;overflow:auto}
+.growth-selection .growth-wrap>footer{position:absolute;bottom:16px;left:24px;right:24px;max-width:none;margin:0;font-size:12px;line-height:1.6}
+.growth-selection .growth-activity-grid{width:100%;max-width:860px;margin:0 auto;gap:18px}
+.growth-selection .growth-activity-card{min-height:150px;padding:18px;gap:16px;box-sizing:border-box;overflow:hidden}
+.growth-selection .growth-activity-card img{width:120px;height:120px;aspect-ratio:1;object-fit:contain;object-position:center}
+.growth-selection .growth-activity-card:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 18px)/2);justify-self:center}
+.growth-selection .growth-activity-card h2{font-size:20px;line-height:1.4;margin:0 0 8px}.growth-selection .growth-activity-card small{font-size:12px;line-height:1.7}.growth-selection .growth-activity-card span{margin-top:8px}
+.growth-selection .growth-notice,.growth-selection .growth-observations,.growth-selection .growth-real-copy{box-sizing:border-box;max-height:calc(100cqh - 190px);overflow:auto;overscroll-behavior:contain;width:min(620px,100%);margin:0 auto}
+.growth-selection .growth-capability-note{margin:12px auto}
+.growth-selection .growth-wrap>p[role=status]{position:absolute;bottom:100px;left:24px;right:24px;text-align:center}
+@media(max-width:700px){
+ .app-shell .age-knowledge .daily-note{max-height:calc(100% - 32px)}
+ .app-shell .room-journey{padding:76px 12px}
+ .toy-gallery .toy-gallery-heading{top:74px;left:16px;right:16px}.toy-gallery .toy-gallery-heading h1{font-size:22px}.toy-gallery .toy-gallery-heading p{font-size:12px;margin-bottom:4px}
+ .toy-gallery .toy-gallery-scroll{padding:132px 12px}.toy-gallery .toy-gallery-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;max-width:520px}
+ .toy-gallery .toy-gallery-cards .toy-flip-card{height:clamp(230px,calc((100cqh - 280px)/2),290px)}
+ .toy-gallery .toy-gallery-cards>.toy-flip-card:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
+ .toy-gallery .toy-gallery-picture{max-height:180px;aspect-ratio:1;min-height:0;flex:1}.toy-gallery .toy-front-content{padding:15px 10px}.toy-gallery .toy-front-content h2{font-size:18px;line-height:1.4}.toy-gallery .toy-front-tag{padding:3px 7px}
+ .toy-gallery .toy-gallery-footer{width:calc(100% - 24px);bottom:10px;max-height:156px}.toy-gallery-footer a{font-size:12px}
+ .growth-selection>.growth-wrap{padding:0 12px;min-height:500px}.growth-selection>.growth-wrap>header{left:100px;right:18px;top:20px}.growth-selection>.growth-wrap>header h1{font-size:23px;line-height:1.35}.growth-selection>.growth-wrap>header p{font-size:13px;margin-top:5px}
+ .growth-selection .growth-breadcrumbs{top:73px;max-width:calc(100% - 24px)}.growth-selection .growth-abilities{top:116px;width:calc(100% - 24px);padding:0 12px}.growth-selection[data-growth-stage=categories] .growth-abilities{top:82px}
+ .growth-selection .growth-selection-cards .toy-flip-card{height:clamp(180px,calc((100cqh - 300px)/2),270px)}
+ .growth-selection .growth-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;max-width:520px}
+ .growth-selection .growth-activity-card{flex-direction:column;align-items:center;text-align:center;padding:14px 10px;gap:8px;min-height:0;height:clamp(180px,calc((100cqh - 320px)/2),240px)}
+ .growth-selection .growth-activity-card img{width:100%;height:110px;flex:1;min-height:0}.growth-selection .growth-activity-card h2{font-size:18px;margin-bottom:6px}.growth-selection .growth-activity-card small{font-size:12px}.growth-selection .growth-activity-card span{display:none}
+ .growth-selection .growth-activity-card:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
+ .growth-selection .growth-notice,.growth-selection .growth-observations,.growth-selection .growth-real-copy{max-height:calc(100cqh - 210px)}
+}

@@ -1,0 +1,48 @@
+/* Audit fixes: retain the approved glass and picturebook art direction. */
+.app-shell .stage .kitchen-tabs button,.app-shell .stage .room-learning-tabs button{min-height:44px}
+.app-shell .stage.entry-stage .entry-profile-button{min-height:44px;min-width:88px;color:#526e65;font-size:max(12px,.87cqw)}
+.app-shell .stage.entry-stage .entry-start-button{min-height:44px;color:#466d68}
+.floating-panel{overscroll-behavior:contain;scroll-padding-bottom:24px;background-color:#faf8f2}
+.floating-panel :is(p,li,label,input,button,a){overflow-wrap:anywhere}
+.floating-panel :is(.care-muted,.care-eyebrow,.care-mini-note,.care-source,.baby-local-note,.model-note){color:#526858}
+.floating-panel :is(input,select,textarea):focus-visible{outline:2px solid #648974;outline-offset:3px}
+.floating-panel h2,.care-heading{text-wrap:balance}
+.app-shell button{touch-action:manipulation}
+@media(max-width:700px) and (orientation:portrait){
+ .app-shell .stage:not(.entry-stage):not(:has(.cooking-inline)){height:100dvh;min-height:560px;aspect-ratio:auto;width:100%}
+ .app-shell:not(:has(.entry-stage))>.orientation-note{display:none}
+ .app-shell .stage:not(:has(.cooking-inline)) .home-brand,.app-shell .stage:not(:has(.cooking-inline)) .header-controls{top:max(8px,env(safe-area-inset-top))}
+ .app-shell .stage:not(:has(.cooking-inline)) .kitchen-tabs,.app-shell .stage .room-learning-tabs{top:calc(max(8px,env(safe-area-inset-top)) + 56px);bottom:auto}
+ .app-shell .stage:not(:has(.cooking-inline)) .house-room-label{top:calc(max(8px,env(safe-area-inset-top)) + 120px);font-size:18px}
+ .app-shell .stage:not(:has(.cooking-inline)) .house-view-controls{top:calc(max(8px,env(safe-area-inset-top)) + 116px);right:12px}
+ .app-shell .stage .room-dock{bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100% - 24px)}
+ .app-shell .stage .kitchen-tabs button{padding-inline:8px;font-size:12px}
+ .floating-panel{max-height:calc(100dvh - 32px);max-width:calc(100vw - 24px)}
+}
+.app-shell .stage nav.kitchen-tabs button,.app-shell .stage nav.room-learning-tabs button{min-height:44px}
+.app-shell dialog.floating-panel{background:#faf8f2;overscroll-behavior:contain}
+.app-shell dialog.floating-panel :is(.care-muted,.care-eyebrow,.care-mini-note,.care-source,.baby-local-note,.model-note){color:#526858}
+@media(max-width:700px) and (orientation:portrait){
+ .app-shell .stage.entry-stage{height:100dvh;min-height:560px;aspect-ratio:auto;width:100%}
+ .app-shell .stage.entry-stage .entry-content{top:22%;width:92%}
+ .app-shell .stage.entry-stage .entry-door-button{height:clamp(180px,28dvh,260px)}
+ .app-shell .stage.entry-stage .entry-title{margin-top:24px;font-size:24px}
+ .app-shell .stage.entry-stage .entry-subtitle{margin-top:8px;font-size:10px}
+ .app-shell .stage.entry-stage .entry-start-button{width:180px;height:48px;margin-top:28px;font-size:16px}
+ .app-shell .stage.entry-stage .entry-profile-button{margin-top:12px;padding:8px 16px;font-size:13px}
+}
+
+/* All close-up scenes share the cooking game chrome and safe-area spacing. */
+.stage:has(.house-3d[data-immersive=true]) :is(.home-brand,.header-controls,.room-dock,.room-learning-tabs,.kitchen-tabs,.kitchen-dock,.stage-tools,.house-room-label,.house-view-controls){display:none!important}
+.interaction-back{position:absolute;z-index:20;left:24px;top:20px;min-width:80px;min-height:44px;padding:10px 16px;border:1px solid #ffffffdd;border-radius:24px;background:#fafcf4c9;color:#405e4b;box-shadow:inset 0 1px 5px #fff,0 5px 18px #40564710;backdrop-filter:blur(16px);font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}
+.interaction-back:hover{background:#eff6eb}.interaction-back:focus-visible{outline:2px solid #648974;outline-offset:3px}
+.stage:has(.storybook-loading[data-loading-busy=true]) .interaction-back{visibility:hidden}
+@media(max-width:700px){.interaction-back{left:14px;top:max(14px,env(safe-area-inset-top));min-width:68px;padding:9px 12px}}
+.baby-avatar-field{border:0;padding:0;margin:16px 0}.baby-avatar-field legend{font-size:14px;color:#405647;margin-bottom:8px}.baby-avatar-field>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.baby-avatar-field button[aria-pressed=true]{background:#dcebdd;border-color:#8fae98;color:#284d39}.baby-avatar-field .care-text-button{font-size:13px}
+@media(min-width:701px) and (max-width:1100px){.app-shell .stage .room-learning-tabs{top:64px;max-width:calc(100% - 24px);gap:4px}.app-shell .stage .room-learning-tabs button{padding-inline:12px}}
+.baby-city-picker{border:0;padding:0;margin:0;min-width:0}
+.baby-city-picker legend{font-size:14px;color:#4e6657;margin-bottom:10px}
+.baby-city-picker>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.baby-city-picker label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#5d7162;min-width:0}
+.baby-city-picker select{font:inherit;font-size:14px;min-height:48px;width:100%;max-width:100%;box-sizing:border-box;color:#405c4b;background:#fffdf7;border:1px solid #d3dfd1;border-radius:12px;padding:10px 12px}
+.baby-city-picker small{display:block;color:#607568;font-size:12px;line-height:1.7;margin-top:8px}

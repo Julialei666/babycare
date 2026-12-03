@@ -1,0 +1,17 @@
+import {useState} from 'react';
+import {readingPlanForMonth} from './reading-library.mjs';
+import {canRecommendChildBooks,loadReadingAbility,storeReadingAbility,readingObservations} from './reading-access.mjs';
+import './AgeBooks.css';
+function Source({url,label}:{url:string;label:string}){return <a className="care-source" target="_blank" rel="noreferrer" href={url}>{label}<span aria-hidden="true"> ↗</span></a>}
+export default function AgeBooks({months,parentOnly=false}:{months:number;parentOnly?:boolean}){
+ const[mode,setMode]=useState<'parent'|'shared'>('parent'),[ability,setAbility]=useState(()=>loadReadingAbility(months));
+ const plan=readingPlanForMonth(months),allowed=canRecommendChildBooks(months,ability,parentOnly),showChild=allowed&&mode==='shared',books=showChild?plan.shared:plan.parents;
+ const checks=ability&&ability.atMonths<=months?ability.checks:[false,false,false];
+ function updateObservation(index:number,checked:boolean){const next=[...checks];next[index]=checked;const record={atMonths:months,checks:next};setAbility(record);storeReadingAbility(record);if(!next.every(Boolean))setMode('parent');}
+ return <section className="care-content age-books" data-book-month={plan.month} data-reading-mode={showChild?'shared':'parent'} data-child-books-eligible={allowed}>
+ <div className="reading-context"><span className="reading-age">{plan.month}个月宝宝</span><span>{showChild?'儿童读物':'家长阅读'} · {books.length}本</span></div><p className="reading-focus">本月关注：{plan.focus}</p>{allowed&&<div className="care-segments" aria-label="阅读对象"><button aria-pressed={!showChild} onClick={()=>setMode('parent')}>家长阅读</button><button aria-pressed={showChild} onClick={()=>setMode('shared')}>儿童读物</button></div>}
+ <div className="reading-book-grid">{books.map(book=><article className="reading-book-card" key={book.id} data-book-id={book.id} data-book-audience={book.audience}><img className="reading-cover" src={book.cover} width="110" height="156" alt={book.original+' 原版封面'} decoding="async"/><div className="reading-book-body"><h3>{book.title}</h3><p className="reading-author">{book.author}</p><p className="reading-about">{book.about}</p><details className="reading-guide"><summary>本月怎么读<span className="reading-chevron" aria-hidden="true"/></summary><div><p>{book.read}</p><p className="reading-original" lang="en">{book.original}</p><Source url={book.url} label="查看出版社信息"/></div></details></div></article>)}</div>
+ {!parentOnly&&months>=48&&<details className="reading-ability"><summary>记录实际阅读能力<span aria-hidden="true" className="reading-chevron"/></summary><p className="care-muted">看图、听故事或背熟故事不等于自主阅读。请按孩子平时的表现记录，不需要当场测试；三项均符合后，可选择儿童读物。</p><fieldset><legend>孩子目前的日常表现</legend>{readingObservations.map((text,index)=><label className="care-check" key={text}><input type="checkbox" checked={checks[index]} onChange={e=>updateObservation(index,e.target.checked)}/>{text}</label>)}</fieldset><p className="care-muted" role="status">{allowed?'已记录，可在上方选择儿童读物。':'未确认自主阅读能力，当前仅推荐家长育儿书。'}</p></details>}
+ <details className="reading-notes"><summary>选书说明与依据<span aria-hidden="true" className="reading-chevron"/></summary><p>{showChild?'选择孩子能理解的语言版本，按兴趣阅读，理解有困难时由成人帮助。':'未确认自主读字能力时，仅展示给家长阅读的育儿书。'}</p><p>展示原版封面，中文标题作导读；选购中文版请核对作者、译者和版本。月龄主题是本站选书导读，不是发展考核或出版社逐月书单。</p><div className="reading-sources"><Source url="https://www.healthychildren.org/English/ages-stages/preschool/Pages/Is-Your-Child-Ready-to-Read.aspx" label="AAP · 阅读准备"/><Source url="https://kidshealth.org/en/parents/milestones.html" label="Nemours · 阅读发展"/></div></details>
+ </section>
+}

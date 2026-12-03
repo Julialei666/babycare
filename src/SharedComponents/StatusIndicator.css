@@ -1,0 +1,1 @@
+.transient-message{opacity:1;transition:opacity .35s ease;pointer-events:none}.transient-message.is-fading{opacity:0}@media(prefers-reduced-motion:reduce){.transient-message{transition:none}}

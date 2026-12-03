@@ -1,0 +1,1 @@
+.enter-transition{position:absolute;inset:0;background:#fff5df;opacity:0;pointer-events:none;transition:opacity .38s ease;z-index:12}.enter-transition.entering{opacity:1}.scene-image{animation:scene-in .45s ease}@keyframes scene-in{from{opacity:.4}to{opacity:1}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,13 @@
+export type StoryKind='bed'|'wash'|'book'|'bath'|'toys'|'run'|'welcome';
+export const stories={
+ welcome:{label:'初见的家',title:'推开门，一起回家',atlas:'welcome',source:null,end:null,cut:.765,steps:['握住门把手','轻轻转动','推开绿色门','欢迎回家','挥挥小手','一起进来吧'],targets:[{name:'绿色门',x:42,y:40,w:22,h:35,sequence:[0,1,2,3,4,5]},{name:'欢迎的小手',x:72,y:40,w:16,h:30,sequence:[4,5]},{name:'小狗',x:25,y:70,w:18,h:15,sequence:[2,3,4,5]}]},
+ bed:{label:'主卧',title:'嘘，小女孩睡着了',atlas:'sleep',source:'sleep',end:null,cut:.765,steps:['轻轻闭上眼睛','慢慢吸一口气','枕头软软，梦也软软','呼——放松小手','换个舒服的小姿势','安静睡，做个甜甜的梦'],targets:[{name:'蓝格枕头',x:44,y:42,w:17,h:18,sequence:[0,1,2,3,4,5]},{name:'睡梦中的小手',x:35,y:62,w:31,h:17,sequence:[2,3,4,5]},{name:'小夜灯',x:15,y:28,w:16,h:26,sequence:[0,1,2,3,4,5]}]},
+ run:{label:'婴儿房',title:'抱好枕头，小狗跟上',atlas:'run',source:'running',end:null,cut:.765,steps:['抱好小枕头，出发啦','小脚交替向前跑','小狗也跟上来啦','轻轻跃过小积木','马尾辫跟着脚步晃','再跑一小步，就到家啦'],targets:[{name:'黄格枕头',x:46,y:46,w:15,h:16,sequence:[0,1,2,3,4,5]},{name:'被角',x:47,y:64,w:22,h:14,sequence:[2,3,4,5]},{name:'小狗',x:24,y:58,w:19,h:15,sequence:[0,1,2,3,4,5]}]},
+ book:{label:'玩具房',title:'给小兔画一朵花',atlas:'book',source:'drawing',end:null,cut:.765,steps:['先画一朵小花','小兔也想看看呀','捏住纸角，轻轻翻页','这一页，画上小兔','再送小兔一朵小花','看，这是送给你的画'],targets:[{name:'绘本纸角',x:47,y:62,w:20,h:13,sequence:[2,3,4,5]},{name:'红色蜡笔',x:45,y:52,w:10,h:13,sequence:[0,1,2,3,4,5]},{name:'小兔子',x:30,y:44,w:12,h:23,sequence:[1,2,3,4,5]}]},
+ bath:{label:'卫生间',title:'小鸭找到了泡泡帽',atlas:'bath',source:'bathing',end:null,cut:.82,steps:['抱一抱小黄鸭','小鸭下水啦','咦，小鸭游到那边了','捧起一小团泡泡','轻轻吹，泡泡飞起来','捉到啦！一起笑一笑'],targets:[{name:'小黄鸭',x:48,y:41,w:14,h:17,sequence:[1,2,5]},{name:'泡泡',x:39,y:22,w:19,h:19,sequence:[3,4,5]},{name:'浴缸里的小鸭',x:45,y:52,w:22,h:16,sequence:[2,3,4,5]}]},
+ toys:{label:'客厅',title:'把星星送给小熊',atlas:'toys',source:'playing',end:null,cut:.765,steps:['抱着一颗软软的星星','小火车要出发啦','把小火车推到小熊身边','小熊，这颗星星送给你','拍拍手，你喜欢就好','我们一起玩吧'],targets:[{name:'小火车',x:41,y:62,w:13,h:10,sequence:[1,2,3,4,5]},{name:'星星抱枕',x:46,y:49,w:10,h:15,sequence:[3,4,5]},{name:'小熊',x:68,y:46,w:12,h:20,sequence:[3,4,5]}]},
+ wash:{label:'厨房',title:'小碗洗干净，小鸭来检查',atlas:'wash',source:null,end:null,cut:.82,steps:['发现一只需要洗的小碗','拿起小碗，打开水龙头','用海绵慢慢擦一擦','清水冲掉小泡泡','小鸭看，小碗亮晶晶','放回沥水架，再擦擦手'],targets:[{name:'小碗和海绵',x:42,y:41,w:22,h:25,sequence:[0,1,2,3,4,5]},{name:'水龙头',x:28,y:42,w:13,h:22,sequence:[1,2,3,4,5]},{name:'小鸭检查员',x:66,y:42,w:13,h:21,sequence:[4,5]}]}
+} as const;
+export function storyFor(label:string):StoryKind{return /厨房|烹饪/.test(label)?'wash':/卫生|浴/.test(label)?'bath':/婴/.test(label)?'run':/卧/.test(label)?'bed':/玩具/.test(label)?'book':/客厅/.test(label)?'toys':'welcome'}
+
+

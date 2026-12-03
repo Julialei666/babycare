@@ -1,0 +1,26 @@
+:root{--ui-ink:#344f43;--ui-muted:#556c5e;--ui-paper:#fcfaf4;--ui-ground:#eeeae1;--ui-line:#cad8cc;--ui-focus:#4d7964;--ui-space-1:8px;--ui-space-2:16px;--ui-space-3:24px;--ui-space-4:32px;--ui-space-5:48px}
+.app-shell :is(button,[role=button]){scale:var(--press-scale,1);touch-action:manipulation}
+.app-shell :is(button,input,select,summary,a):focus-visible{outline:2px solid var(--ui-focus);outline-offset:3px}
+.app-shell :is(button,summary){min-height:44px}.app-shell button:disabled{cursor:not-allowed}
+.app-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select){min-height:44px;box-sizing:border-box}
+.app-shell :is(.floating-panel,.journey-sheet,.growth-notice,.daily-note,.care-game-copy){color:var(--ui-ink)}
+.app-shell dialog.floating-panel{padding:28px 32px;border-radius:24px;scroll-padding:24px;max-height:calc(100dvh - 32px)}
+.app-shell dialog.floating-panel>header{display:flex;gap:24px;align-items:flex-start;margin-bottom:24px}.app-shell dialog.floating-panel>header h2{font-size:24px;line-height:1.4;margin:0;font-weight:650}.app-shell dialog.floating-panel>header button{flex:none;width:44px;height:44px;min-width:44px;font-size:27px;margin-top:-4px}
+.app-shell .floating-panel :is(p,li){line-height:1.8}.app-shell .floating-panel :is(h3,legend){font-size:16px;line-height:1.5}.app-shell .floating-panel label{line-height:1.6}
+.app-shell :is(.baby-panel-intro,.journey-sheet header>p){font-size:15px;line-height:1.8;margin:0 0 24px;color:var(--ui-muted)}
+.app-shell .baby-form-grid{gap:20px 16px}.app-shell .baby-avatar-field{margin-block:0 24px}.app-shell .baby-profile-form>.primary-button{margin-top:28px}
+.app-shell :is(.milk-personal-plan,.growth-sources,.care-source,.reading-sources) summary{display:flex;align-items:center;gap:8px;cursor:pointer;padding-block:8px;box-sizing:border-box}
+.app-shell label:has(>input[type=checkbox]),.app-shell label:has(>input[type=radio]){min-height:44px;box-sizing:border-box;padding-block:8px;cursor:pointer}.app-shell label:has(input:focus-visible){outline:2px solid var(--ui-focus);outline-offset:3px;border-radius:8px}
+.app-shell input:is([type=checkbox],[type=radio]){accent-color:#638b72;flex-shrink:0}.app-shell input:focus::placeholder{opacity:0}.app-shell input::placeholder{transition:opacity 150ms}
+.app-shell :is(input,select,textarea):focus{border-color:var(--ui-focus);box-shadow:0 0 0 2px #759b7b22;outline:none}
+.app-shell input[data-validated=true][aria-invalid=true]{border-color:#a54e43;background:#fff9f4}.app-shell input[data-validated=true][aria-invalid=false]{border-color:#6d9177}
+.app-shell dialog:modal{overscroll-behavior:contain}.app-shell dialog::backdrop{overflow:hidden;overscroll-behavior:contain}.app-shell .entry-start-button{translate:var(--magnet-x,0px) var(--magnet-y,0px)}
+.ui-field-validation{display:block;color:#994a3f!important;font-size:12px!important;line-height:1.6;margin-top:6px;grid-column:1/-1}
+.ui-ripple-clip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;isolation:isolate}.ui-ripple{position:absolute;border-radius:50%;background:#89ac94;pointer-events:none}
+.app-shell [data-long-press=true]{box-shadow:0 0 0 3px #96b49b44}
+.app-shell :is(.growth-activity-card,.journey-options button,.reading-book-card){transition:border-color 150ms,box-shadow 150ms,translate 180ms}
+@media(hover:hover) and (pointer:fine){.app-shell button:not(:disabled):not(.growth-card-enter){transition:filter 150ms,background-color 150ms,border-color 150ms;}.app-shell button:not(:disabled):not(.growth-card-enter):hover{filter:brightness(1.1)}.app-shell :is(.growth-activity-card,.journey-options button):hover{translate:0 -2px;border-color:#96b09a;box-shadow:0 7px 18px #435b4c0b}}
+@media(prefers-reduced-motion:no-preference){.app-shell dialog.floating-panel[open]{animation:ui-panel-arrive 220ms cubic-bezier(.2,.8,.2,1)}.app-shell input[type=checkbox]:checked{animation:ui-check-settle 240ms cubic-bezier(.2,.8,.2,1)}@supports(animation-timeline:scroll()){.growth-wrap{background-image:linear-gradient(#88a993,#88a993);background-size:var(--ui-read-progress,0%) 2px;background-repeat:no-repeat;animation:ui-reading-progress linear both;animation-timeline:scroll(nearest)}}}
+@keyframes ui-panel-arrive{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}@keyframes ui-check-settle{from{scale:.8}65%{scale:1.08}to{scale:1}}@keyframes ui-reading-progress{from{background-size:0% 2px}to{background-size:100% 2px}}
+@media(max-width:700px){.app-shell dialog.floating-panel{padding:24px 20px;border-radius:22px;max-width:calc(100vw - 24px)}.app-shell dialog.floating-panel>header{gap:16px;margin-bottom:20px}.app-shell dialog.floating-panel>header h2{font-size:22px}.app-shell .floating-panel :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}.app-shell .baby-form-grid{gap:16px}.app-shell .floating-panel .baby-text-button{min-height:44px}.app-shell .stage .room-dock{padding-bottom:max(6px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.app-shell :is(button,[role=button]){scale:1!important}.app-shell :is(.growth-activity-card,.journey-options button){translate:none!important;transition:border-color 150ms}.ui-ripple-clip{display:none}}

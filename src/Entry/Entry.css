@@ -1,0 +1,27 @@
+.stage.entry-stage{--entry-ink:#635343;--entry-blue:#64868a;width:min(100vw,calc(100dvh * 1.776));height:auto;aspect-ratio:1672/941;background:#eee2cb;container-type:inline-size}
+.entry-paper{position:absolute;inset:0;display:block;pointer-events:none}
+.entry-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fff9e908,transparent 65%);pointer-events:none}
+.entry-content{position:absolute;top:33.5%;left:50%;transform:translateX(-50%);width:min(92vw,640px);display:flex;align-items:center;flex-direction:column;color:var(--entry-ink);text-align:center;z-index:1}
+.entry-door-button{display:block;height:25dvh;min-height:165px;max-height:350px;aspect-ratio:220/370;padding:0;border:0;background:transparent;perspective:700px;transform-origin:center bottom;transition:transform .4s ease}
+.entry-wooden-door{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #7254230a)}
+.entry-door-button:hover{transform:rotate(-1.3deg) translateY(-2px)}
+.entry-door-button:active{transform:scale(.98)}
+.entry-door-sign{transform-origin:108px 115px;transition:transform .5s ease}
+.entry-door-button:hover .entry-door-sign{transform:rotate(3deg)}
+.entry-title{margin:clamp(22px,3.5dvh,48px) 0 0;font-family:"KaiTi","STKaiti","Noto Serif SC",serif;font-size:clamp(22px,2.25dvh,33px);font-weight:400;line-height:1.5;letter-spacing:.15em;white-space:nowrap}
+.entry-subtitle{margin:8px 0 0;font-family:"Courier New",monospace;font-size:clamp(9px,.9dvh,12px);font-weight:400;letter-spacing:.18em;color:#8f7f66}
+.entry-start-button{position:relative;margin:clamp(23px,3.5dvh,48px) 0 0;width:clamp(156px,14.4dvw,200px);height:clamp(45px,4.5dvh,62px);padding:0 16px;border:0;background:transparent;color:var(--entry-blue);font-family:"KaiTi","STKaiti",serif;font-size:clamp(17px,1.65dvh,23px);letter-spacing:.22em;isolation:isolate;transition:transform .25s ease,color .25s ease}
+.entry-start-button::before{content:"";position:absolute;inset:0;background:#fcf8ee;clip-path:polygon(0 6%,96% 0,100% 86%,94% 100%,5% 96%);transform:rotate(-1deg);z-index:-1;transition:transform .25s ease,background .25s ease}
+.entry-start-button:hover{color:#416d70;transform:translateY(-2px)}
+.entry-start-button:hover::before{background:#fffdf5;transform:rotate(.5deg)}
+.entry-profile-button{margin:clamp(13px,1.6dvh,21px) 0 0;padding:4px 12px;border:0;background:transparent;color:#778f8e;font-family:"KaiTi","STKaiti",serif;font-size:clamp(12px,1.2dvh,16px);letter-spacing:.24em;transition:color .2s ease}
+.entry-profile-button:hover{color:#416d70;text-decoration:underline;text-underline-offset:6px}
+.entry-door-button:focus-visible,.entry-start-button:focus-visible,.entry-profile-button:focus-visible{outline:2px solid #76928b;outline-offset:7px;border-radius:3px}
+.entry-stage .stage-tools,.entry-stage .status-indicator{display:none}
+.app-shell:has(.entry-stage)>.orientation-note{display:none}
+@media(max-width:600px) and (orientation:portrait){.entry-content{top:26%}.entry-door-button{height:27dvh;min-height:170px;max-height:260px}.entry-title{font-size:22px;letter-spacing:.09em}.entry-subtitle{font-size:9px;letter-spacing:.1em}.entry-start-button{width:165px;height:49px;margin-top:30px}.entry-profile-button{margin-top:17px}}
+@media(max-height:540px) and (orientation:landscape){.entry-content{top:18%}.entry-door-button{height:35dvh;min-height:105px}.entry-title{margin-top:15px;font-size:19px}.entry-subtitle{font-size:8px;margin-top:4px}.entry-start-button{margin-top:15px;min-height:35px;height:35px;font-size:16px}.entry-profile-button{margin-top:7px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.entry-door-button,.entry-door-sign,.entry-start-button,.entry-start-button::before,.entry-profile-button{transition:none}.entry-door-button:hover,.entry-start-button:hover{transform:none}}
+
+/* Match the 16:9 scene canvas at every viewport size. */
+.stage.entry-stage .entry-content{top:33.5%;width:92%}.stage.entry-stage .entry-door-button{height:14cqw;min-height:0;max-height:none}.stage.entry-stage .entry-title{margin-top:2cqw;font-size:1.47cqw;letter-spacing:.15em}.stage.entry-stage .entry-subtitle{margin-top:.53cqw;font-size:.67cqw;letter-spacing:.18em}.stage.entry-stage .entry-start-button{margin-top:2cqw;width:13.33cqw;height:3.2cqw;min-height:0;font-size:1.13cqw}.stage.entry-stage .entry-profile-button{margin-top:1cqw;padding:.27cqw .8cqw;font-size:.87cqw}
