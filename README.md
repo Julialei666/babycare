@@ -30,7 +30,17 @@ npm run build
 - 输出目录：`dist`
 - Node.js：22
 
-将 Cloudflare Pages 连接到该仓库后，提交到 `main` 可自动构建发布。所有模型位于 `public/models`，动画和图片位于 `public/illustrations` 等目录，随构建输出一起发布。单个静态资源均小于 Cloudflare Pages 的 25 MiB 限制。
+当前 Cloudflare Pages 项目使用直接上传模式，部署本机通过检查的 `dist`，未启用 GitHub 推送自动发布。线上地址：<https://chujian-babycare.pages.dev/>。
+
+更新发布时，在自己的 Cloudflare 账号登录后运行：
+
+```sh
+npm ci
+npm run build
+npx wrangler pages deploy dist --project-name chujian-babycare --branch main
+```
+
+源码更新仍需提交到 GitHub。若今后需要自动发布，可通过 CI 调用同样的部署命令，并单独配置受限部署凭据；不要把登录令牌提交到仓库。所有模型位于 `public/models`，动画和图片位于 `public/illustrations` 等目录，随构建输出一起发布。单个静态资源均小于 Cloudflare Pages 的 25 MiB 限制。
 
 首次打开会下载较多三维素材。Cloudflare 公网地址可供外部访问，但中国大陆的实际访问质量需用当地网络测试，不能视为大陆专线或可用性承诺。
 
