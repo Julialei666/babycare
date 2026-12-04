@@ -14,7 +14,7 @@ function getFrames(atlas:string){
  // Retain only two idle decoded stories, rather than every room's large images.
  for(const [key,value] of frameCache)if(frameCache.size>2&&key!==atlas&&!value.listeners.size)frameCache.delete(key);
  const notify=()=>entry.listeners.forEach(listener=>listener());
- const poster=new Image();poster.onload=()=>{if(!entry.frames[0]){entry.frames[0]=poster;notify()}};poster.src=loadingPosters[atlas];
+ loadingPosters[atlas].forEach((src,i)=>{const poster=new Image();poster.onload=()=>{if(!entry.frames[i]){entry.frames[i]=poster;notify()}};poster.src=src});
  for(let i=0;i<6;i++){
   const load=(attempt=0)=>{const image=new Image();image.decoding='async';image.fetchPriority=i<2?'high':'low';
    image.onload=()=>{if(image.naturalWidth){entry.frames[i]=image;notify()}};
@@ -33,7 +33,7 @@ export function StorybookLoading({busy,label,error,onRetry,loaded,total,kind}:{b
  useEffect(()=>{let timer:ReturnType<typeof setTimeout>;if(busy||error){setLeaving(false);setVisible(true)}else{setLeaving(true);timer=setTimeout(()=>setVisible(false),180)}return()=>clearTimeout(timer)},[busy,error]);
  useEffect(()=>{if(!visible)return;let alive=true,raf=0,last=0,decoded=false;setReady(false);setBeat(0);playback.current={sequence:[0,1,2,3,4,5],cursor:0,elapsed:0,holding:false};const media=matchMedia('(prefers-reduced-motion: reduce)'),preference=()=>{reduced.current=media.matches};preference();media.addEventListener('change',preference);
  const entry=getFrames(atlas),canvas=art.current,ctx=canvas?.getContext('2d');let lastImage:HTMLImageElement|undefined;
- const paint=()=>{if(!alive||!canvas||!ctx)return;const requested=playback.current.sequence[playback.current.cursor],index=entry.frames[requested]?requested:entry.frames.findIndex(Boolean),image=entry.frames[index];if(!image||image===lastImage)return;
+ const paint=()=>{if(!alive||!canvas||!ctx||!entry.frames[0])return;const requested=playback.current.sequence[playback.current.cursor],index=entry.frames[requested]?requested:entry.frames.findIndex(Boolean),image=entry.frames[index];if(!image||image===lastImage)return;
   ctx.clearRect(0,0,1570,1002);ctx.drawImage(image,0,0,1570,1002);
   // Same sRGB transform as the former SVG filter: .88 * image + .12 * paper.
   // Canvas compositing avoids mobile SVG-filter rendering/visibility issues.
