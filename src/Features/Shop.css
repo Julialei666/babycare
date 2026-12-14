@@ -1,0 +1,61 @@
+.app-shell button.shop-launch{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#35564d;background:#fffdf5ed;border:1px solid #ffffffbc;border-radius:24px;box-shadow:0 5px 20px #413d2714;font-size:14px;font-weight:600;min-height:42px;padding:0 15px;cursor:pointer;white-space:nowrap}
+.stage>.shop-launch{position:absolute;z-index:48;left:16px;bottom:16px}
+.stage>.shop-launch.in-game{left:120px;top:20px;bottom:auto;padding:0;width:44px;height:44px}
+.shop-launch.in-game span{display:none}
+.stage:has(.storybook-loading:not([hidden]),.room-switch-overlay.covering)>.shop-launch{visibility:hidden}
+.app-shell .shop-launch.in-panel{margin:0 0 12px;background:#e2efe7}
+.app-shell .shop-launch.in-book{margin-top:8px;font-size:13px;min-height:36px}
+.cj-shop{padding:0;border:0;border-radius:26px;width:min(940px,95vw);max-width:none;max-height:none;color:#28483f;background:#fcfaf4;box-shadow:0 28px 80px #233b3838;font-family:inherit}
+.cj-shop::backdrop{background:#263c3959;backdrop-filter:blur(7px)}
+.shop-layout{height:min(790px,93vh);height:min(790px,93dvh);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:20px 24px 12px;box-sizing:border-box;gap:12px}
+.cj-shop button,.cj-shop input,.cj-shop a{font:inherit;color:inherit;cursor:pointer;background:none;border:none;text-decoration:none}
+.cj-shop button:hover,.cj-shop a:hover{filter:brightness(.93);text-decoration:underline}
+.cj-shop header,.cj-shop nav,.shop-links,.shop-buy{display:flex;align-items:center;gap:8px}
+.cj-shop h2{font-size:24px;margin:0 auto 0 0;white-space:nowrap}
+.cj-shop header input{background:#efefe7;border-radius:22px;width:min(260px,42vw);padding:11px 16px;cursor:text;font-size:16px}
+.cj-shop header button,.shop-art button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#ffffffb5;flex:none}
+.cj-shop nav{overflow-x:auto;scrollbar-width:thin;padding:3px;gap:4px}
+.cj-shop nav button,.shop-grid>p button{font-size:14px;white-space:nowrap;padding:10px 15px;border-radius:22px;min-height:40px}
+.cj-shop nav button[aria-pressed=true],.shop-grid>p button{background:#395e53;color:white}
+.shop-grid{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:auto;align-content:start;overscroll-behavior:contain;padding:2px 4px 10px;scrollbar-width:thin}
+.shop-grid article{border-radius:20px;background:#fff;border:1px solid #eceae1;display:flex;flex-direction:column;overflow:hidden}
+.shop-art{position:relative;flex:none;display:grid;place-items:center;background:#e4eeea;height:clamp(118px,23vh,196px)}
+[data-room=bath]>.shop-art,[data-room=adult]>.shop-art{background:#e5eef5}
+[data-room=kitchen]>.shop-art,[data-room=living]>.shop-art{background:#f8ebda}
+.shop-art img{position:absolute;width:78%;height:84%;object-fit:contain}
+.shop-art button{position:absolute;right:8px;top:8px}
+.shop-art button[aria-pressed=true]{color:#b34e46}
+.shop-grid small{font-size:12px;margin:14px 14px 4px;color:#597369}
+.shop-grid h3{font-size:17px;line-height:1.45;margin:0 14px 12px;text-wrap:balance}
+.shop-grid .shop-buy{margin:0 12px 4px;justify-content:space-between;flex-wrap:wrap;font-size:13px;background:#dfefe7;padding:10px;border-radius:12px;font-weight:600}
+.shop-buy span{font-weight:400;font-size:12px}
+.shop-links{margin:auto 8px 4px;justify-content:space-around;flex-wrap:wrap;gap:0}
+.shop-links a{padding:12px 2px;font-size:13px;font-weight:600}
+.shop-grid>p{grid-column:1/-1;text-align:center;margin:auto;padding:32px}
+.shop-grid>p button{margin:10px}
+.cj-shop footer{font-size:12px;line-height:1.6;text-align:center;color:#546a61}
+@media(max-width:760px){
+ .shop-layout{padding:12px 10px 8px;gap:6px}
+ .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .shop-grid h3{font-size:15px;margin:0 10px 8px}
+ .shop-grid small{margin:10px 10px 3px}
+ .shop-grid .shop-buy{margin:0 6px 4px}
+ .shop-art{height:135px}
+ .cj-shop h2{font-size:19px}
+ .shop-links{flex-direction:column;align-items:stretch;text-align:center}
+ .shop-links a{padding:10px 0}
+ .stage>.shop-launch{padding:0;width:42px;left:6px;bottom:74px}
+ .stage>.shop-launch span{display:none}
+}
+@media(max-height:500px){.shop-layout{gap:4px;padding:6px 12px}.shop-art{height:95px}.cj-shop nav button{padding:6px 10px;min-height:34px}}
+
+.stage:has(.card-selection-page)>.shop-launch.in-game{top:18px;left:120px}
+.shop-grid article{min-width:0}
+.shop-grid .shop-links a{min-height:42px;box-sizing:border-box}
+@media(max-width:600px){
+.stage>.shop-launch.in-game,.stage:has(.card-selection-page)>.shop-launch.in-game{left:5px;top:70px;width:38px;height:38px;min-height:38px}
+}
+
+.cj-shop header input:focus::placeholder{opacity:.75}
+.cj-shop nav{flex-wrap:wrap}
+@media(max-width:760px){.cj-shop nav{flex-wrap:nowrap}}

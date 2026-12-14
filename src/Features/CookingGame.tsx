@@ -88,7 +88,8 @@ function GameScene({state:s,holding,action,startHold,stopHold,inKitchen=false}:S
   <group visible={s.recipeId==='legacy'&&['wash','cut','load'].includes(phase)}><DragFood inKitchen={inKitchen} name="cook-draggable-millet" resetKey={phase} position={[-1.1,.6,.65]}><mesh><cylinderGeometry args={[.16,.15,.35,16]}/><meshStandardMaterial color="#f0dca2"/></mesh></DragFood></group>
  </>;
 }
-export function CookingGame({state,dispatch,ingredients,onGetIngredients,onFinish,onReset,inline=false,onClose,soundEnabled=false,onToggleSound}:Props){
+export function CookingGame({state:original,shopping=false,dispatch,ingredients,onGetIngredients,onFinish,onReset,inline=false,onClose,soundEnabled=false,onToggleSound}:Props & {shopping?:boolean}){
+ const state=shopping?{...original,paused:true}:original;
  useGameSound(soundEnabled,state.phase);
  const [holding,setHolding]=useState(false),[running,setRunning]=useState(false),[cutBusy,setCutBusy]=useState(false);const cutTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined),cutLock=useRef(false),finishLock=useRef(false);const phase=state.phase,phases=gamePhases(state),index=phases.indexOf(phase);
  useEffect(()=>{(window as any).__chujianCooking={...(window as any).__chujianCooking,state}},[state]);
@@ -99,7 +100,7 @@ export function CookingGame({state,dispatch,ingredients,onGetIngredients,onFinis
  useEffect(()=>()=>{if(cutTimer.current)clearTimeout(cutTimer.current)},[]);
  function action(type:string,value?:string){if(!ingredients||state.paused)return;if(type==='cut'){if(cutLock.current)return;cutLock.current=true;setCutBusy(true);window.dispatchEvent(new CustomEvent('chujian:knife-cut',{detail:{index:state.cuts}}));cutTimer.current=setTimeout(()=>{dispatch({type,value});cutLock.current=false;setCutBusy(false)},340);return;}if(type==='serve'&&(phase==='serve'||phase==='c-summary')){if(finishLock.current)return;finishLock.current=true;onFinish();}dispatch({type,value})}
  useEffect(()=>{if(['collect','c-intro'].includes(phase))finishLock.current=false;if(state.paused||!['cut','b-trim'].includes(phase)){setHolding(false);if(cutTimer.current)clearTimeout(cutTimer.current);cutLock.current=false;setCutBusy(false)}},[phase,state.paused]);
- const pause=<GamePause paused={!!state.paused} onChange={v=>dispatch({type:'pause',value:v as any})} onReset={onReset} soundEnabled={soundEnabled} onToggleSound={onToggleSound}/>;
+ const pause=shopping?null:<GamePause paused={!!original.paused} onChange={v=>dispatch({type:'pause',value:v as any})} onReset={onReset} soundEnabled={soundEnabled} onToggleSound={onToggleSound}/>;
  const startHold=()=>{if(ingredients&&!state.paused)setHolding(true)},stopHold=()=>setHolding(false);
  useEffect(()=>{if(!inline)return;const receive=(e:Event)=>{const a=(e as CustomEvent).detail;if(a.type==='hold-start')startHold();else if(a.type==='hold-stop')stopHold();else action(a.type,a.value)};window.addEventListener('chujian:cook',receive);return()=>window.removeEventListener('chujian:cook',receive)},[inline,ingredients,phase,state.paused,state.cuts,dispatch]);
  useEffect(()=>{window.dispatchEvent(new CustomEvent('chujian:cook-holding',{detail:holding}))},[holding]);
